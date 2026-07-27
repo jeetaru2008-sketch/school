@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ST. XAVIER PUBLIC SCHOOL NAMKUM — Inspiring Minds, Shaping Futures</title>
+  <meta name="description" content="ST. XAVIER PUBLIC SCHOOL NAMKUM — Committed to academic excellence, innovation, and holistic student development." />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#002B5B;
+      --gold:#FFD700;
+      --soft:#F9F9F9;
+      --muted:#6b7280;
+      --max-width:1200px;
+      --radius:10px;
+      --transition:0.25s ease;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Open Sans",system-ui,Segoe UI,Roboto,Helvetica,Arial;
+      color:#111;
+      background:var(--soft);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    a{color:var(--navy);text-decoration:none}
+    header{
+      background:linear-gradient(180deg, rgba(0,43,91,0.96), rgba(0,43,91,0.88));
+      color:var(--soft);
+      position:sticky;top:0;z-index:60;
+      box-shadow:0 6px 18px rgba(2,6,23,0.25);
+    }
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 20px}
+    /* Nav */
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;padding:14px 0;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{
+      width:48px;height:48px;border-radius:8px;background:var(--gold);display:flex;align-items:center;justify-content:center;color:var(--navy);font-weight:700;font-family:"Montserrat",sans-serif;
+    }
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav li a{color:var(--soft);font-weight:600}
+    .cta{background:var(--gold);color:var(--navy);padding:8px 14px;border-radius:8px;font-weight:700}
+    /* Hero */
+    .hero{
+      display:grid;grid-template-columns:1fr;align-items:center;gap:24px;padding:56px 0;
+    }
+    .hero-inner{display:flex;flex-direction:column;gap:18px;max-width:760px}
+    h1{font-family:"Montserrat",sans-serif;font-size:2.2rem;margin:0;color:var(--soft);line-height:1.05}
+    p.lead{color:rgba(249,249,249,0.9);margin:0;font-size:1.05rem}
+    .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+    .quick-btn{background:rgba(255,255,255,0.12);color:var(--soft);padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);font-weight:600}
+    .hero-image{
+      width:100%;height:320px;border-radius:14px;overflow:hidden;background:#ddd;
+      box-shadow:0 12px 30px rgba(2,6,23,0.35);
+    }
+    .hero-image img{width:100%;height:100%;object-fit:cover;display:block}
+    /* Sections */
+    section{padding:48px 0}
+    .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:white;border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+    .principal{display:flex;gap:18px;align-items:center}
+    .principal img{width:140px;height:140px;border-radius:12px;object-fit:cover}
+    .achievements{display:flex;gap:12px;flex-wrap:wrap}
+    .badge{background:linear-gradient(90deg,var(--gold),#f7d86b);padding:10px 12px;border-radius:10px;font-weight:700;color:var(--navy)}
+    /* Faculty */
+    .faculty-controls{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+    .faculty-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .faculty-card{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfbfb);border:1px solid #eef2f7}
+    .faculty-card img{width:72px;height:72px;border-radius:8px;object-fit:cover}
+    .filter-select,input.search{padding:8px;border-radius:8px;border:1px solid #dfe7ef}
+    /* Academics */
+    .accordion{border-radius:10px;overflow:hidden}
+    .accordion-item{background:white;margin-bottom:12px;border-radius:10px;padding:14px;border:1px solid #eef2f7}
+    .accordion-item h4{margin:0;font-family:"Montserrat",sans-serif}
+    /* Admissions */
+    .steps{display:flex;gap:12px;flex-wrap:wrap}
+    .step{background:linear-gradient(180deg,#fff,#fafafa);padding:16px;border-radius:10px;border:1px solid #eef2f7;min-width:220px}
+    .download{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;background:var(--navy);color:var(--soft);border-radius:8px}
+    /* Student Life */
+    .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .gallery-grid img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    /* Events */
+    .events-grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    .calendar{background:white;padding:12px;border-radius:10px;border:1px solid #eef2f7}
+    .news-list{display:flex;flex-direction:column;gap:12px}
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    form .form-row{display:flex;flex-direction:column;margin-bottom:12px}
+    input,textarea,select{padding:10px;border-radius:8px;border:1px solid #dfe7ef;font-family:inherit}
+    button.btn{background:var(--navy);color:var(--soft);padding:10px 14px;border-radius:8px;border:none;font-weight:700}
+    /* Footer */
+    footer{background:#07162a;color:rgba(249,249,249,0.9);padding:28px 0}
+    .footer-grid{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .social a{display:inline-block;margin-right:8px;color:var(--gold)}
+    /* Responsive */
+    @media (max-width:1000px){
+      .card-grid{grid-template-columns:repeat(2,1fr)}
+      .faculty-list{grid-template-columns:repeat(2,1fr)}
+      .gallery-grid{grid-template-columns:repeat(3,1fr)}
+      .events-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      nav ul{display:none}
+      .hero{padding:36px 0}
+      h1{font-size:1.6rem}
+      .card-grid{grid-template-columns:1fr}
+      .faculty-list{grid-template-columns:1fr}
+      .gallery-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .small{font-size:0.9rem}
+    .center{text-align:center}
+  </style>
+</head>
+<body>
+  <header role="banner" aria-label="Main header">
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">SX</div>
+        <div>
+          <div style="font-family:Montserrat, sans-serif;font-weight:700">ST. XAVIER PUBLIC SCHOOL NAMKUM</div>
+          <div class="small muted">Inspiring Minds, Shaping Futures</div>
+        </div>
+      </div>
+      <nav role="navigation" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#academics">Academics</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#student-life">Student Life</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <a class="cta" href="#admissions">Apply Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="home" aria-label="Hero">
+      <div class="container" style="display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center">
+        <div class="hero-inner">
+          <h1>Inspiring Minds, Shaping Futures</h1>
+          <p class="lead">A community committed to academic excellence, innovation, and holistic student development. We nurture curiosity, leadership, and lifelong learning.</p>
+          <div class="hero-cta" role="navigation" aria-label="Quick links">
+            <a class="quick-btn" href="#admissions">Admissions</a>
+            <a class="quick-btn" href="#academics">Academics</a>
+            <a class="quick-btn" href="#events">Events</a>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+            <div class="badge">Top Ranked 2025</div>
+            <div class="muted small">Excellence in STEM & Arts</div>
+          </div>
+        </div>
+
+        <div class="hero-image" aria-hidden="true">
+          <!-- Replace with vibrant hero image -->
+          <img src="assets/hero-students.jpg" alt="Students learning together" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Welcome / Principal -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
+          <div style="flex:1;min-width:320px">
+            <h2 id="about-heading" style="font-family:Montserrat, sans-serif">Welcome from the Principal</h2>
+            <div class="principal">
+              <img src="assets/principal.jpg" alt="Principal portrait" />
+              <div>
+                <p style="margin-top:0"><strong>Dr. Santoshi Aru</strong></p>
+                <p class="muted small">With a passion for student-centered learning, Dr. Santoshi Aru leads our school with a focus on academic rigor, character development, and innovation.</p>
+                <p>We welcome families to explore our programs and join a community where every student is encouraged to thrive.</p>
+                <a href="#principal" class="small">Read full message</a>
+              </div>
+            </div>
+          </div>
+
+          <div style="width:420px">
+            <div class="card">
+              <h3 style="font-family:Montserrat, sans-serif;margin-top:0">Recent Achievements</h3>
+              <div class="achievements" aria-hidden="false">
+                <div class="badge">National Science Award</div>
+                <div class="badge">Inter-school Debate Champions</div>
+                <div class="badge">Top 10 in State Exams</div>
+              </div>
+              <hr style="margin:12px 0;border:none;border-top:1px solid #eef2f7" />
+              <h4 class="small muted">Upcoming Events</h4>
+              <ul class="small muted">
+                <li>Annual Science Fair — Sep 12</li>
+                <li>Founders Day — Oct 5</li>
+                <li>Sports Meet — Nov 20</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Principal's Desk -->
+    <section id="principal" aria-labelledby="principal-heading">
+      <div class="container">
+        <h2 id="principal-heading" style="font-family:Montserrat, sans-serif">Principal’s Desk</h2>
+        <div class="card" style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+          <img src="assets/principal-desk.jpg" alt="Principal at desk" style="width:220px;height:140px;object-fit:cover;border-radius:8px" />
+          <div>
+            <h3 style="margin:0;font-family:Montserrat, sans-serif">A Message to Parents and Students</h3>
+            <p class="muted small">Educational background: Ph.D. in Education; 20+ years leadership experience.</p>
+            <p>At ST. XAVIER PUBLIC SCHOOL NAMKUM, we believe in a balanced education that fosters intellectual growth, creativity, and social responsibility. Our leadership philosophy centers on collaboration, continuous improvement, and inclusive excellence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faculty & Staff -->
+    <section id="faculty" aria-labelledby="faculty-heading">
+      <div class="container">
+        <h2 id="faculty-heading" style="font-family:Montserrat, sans-serif">Faculty & Staff</h2>
+        <div class="card">
+          <div class="faculty-controls">
+            <input class="search" id="faculty-search" placeholder="Search by name or subject" aria-label="Search faculty" />
+            <select id="faculty-dept" class="filter-select" aria-label="Filter by department">
+              <option value="all">All Departments</option>
+              <option value="science">Science</option>
+              <option value="math">Mathematics</option>
+              <option value="english">English</option>
+              <option value="arts">Arts</option>
+              <option value="sports">Sports</option>
+            </select>
+            <div style="margin-left:auto" class="small muted">Total Faculty: <span id="faculty-count">0</span></div>
+          </div>
+
+          <div id="faculty-list" class="faculty-list" aria-live="polite">
+            <!-- Faculty cards injected by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academics -->
+    <section id="academics" aria-labelledby="academics-heading">
+      <div class="container">
+        <h2 id="academics-heading" style="font-family:Montserrat, sans-serif">Academics</h2>
+        <div class="card-grid" style="margin-top:12px">
+          <div class="card">
+            <h3 style="font-family:Montserrat, sans-serif">Curriculum Overview</h3>
+            <p class="small muted">Comprehensive curriculum aligned with national standards; differentiated instruction for all learners.</p>
+            <ul class="small muted">
+              <li>Early Years: Play-based learning</li>
+              <li>Primary: Foundational literacy & numeracy</li>
+              <li>Secondary: Rigorous subject specialization</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="font-family:Montserrat, sans-serif">Special Programs</h3>
+            <p class="small muted">STEM labs, Visual & Performing Arts, Sports Academy, Leadership & Service Learning.</p>
+          </div>
+          <div class="card">
+            <h3 style="font-family:Montserrat, sans-serif">Academic Calendar</h3>
+            <p class="small muted">Term dates, exam schedules, and holidays. Download the full calendar below.</p>
+            <a class="download" href="assets/academic-calendar.pdf" download>Download Calendar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admissions -->
+    <section id="admissions" aria-labelledby="admissions-heading">
+      <div class="container">
+        <h2 id="admissions-heading" style="font-family:Montserrat, sans-serif">Admissions</h2>
+        <div style="display:flex;gap:18px;flex-wrap:wrap">
+          <div style="flex:1;min-width:320px">
+            <div class="steps">
+              <div class="step">
+                <strong>Step 1</strong>
+                <div class="small muted">Download application form</div>
+              </div>
+              <div class="step">
+                <strong>Step 2</strong>
+                <div class="small muted">Submit documents & application fee</div>
+              </div>
+              <div class="step">
+                <strong>Step 3</strong>
+                <div class="small muted">Entrance assessment / interview</div>
+              </div>
+              <div class="step">
+                <strong>Step 4</strong>
+                <div class="small muted">Final admission & orientation</div>
+              </div>
+            </div>
+            <p class="muted small" style="margin-top:12px">Scholarships available for meritorious students. Contact admissions for eligibility criteria.</p>
+          </div>
+
+          <div style="width:320px">
+            <div class="card">
+              <h4 style="margin-top:0">Application Forms</h4>
+              <ul class="small muted">
+                <li><a href="assets/application-form.pdf" download>Download Application Form (PDF)</a></li>
+                <li><a href="assets/fee-structure.pdf" download>Fee Structure</a></li>
+                <li><a href="#contact">Contact Admissions</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Life -->
+    <section id="student-life" aria-labelledby="student-life-heading">
+      <div class="container">
+        <h2 id="student-life-heading" style="font-family:Montserrat, sans-serif">Student Life</h2>
+        <div style="display:flex;gap:18px;flex-wrap:wrap">
+          <div style="flex:1;min-width:320px">
+            <h4 style="margin-top:0">Clubs & Activities</h4>
+            <p class="small muted">Robotics Club, Drama Society, Eco Club, Debate, Music & Dance, Sports teams.</p>
+            <h4>Student Leadership</h4>
+            <p class="small muted">Student Council, Prefects, Peer Mentors, Community Service initiatives.</p>
+          </div>
+          <div style="width:520px">
+            <div class="card">
+              <h4 style="margin-top:0">Gallery</h4>
+              <div class="gallery-grid" id="gallery">
+                <!-- images -->
+                <img src="assets/gallery1.jpg" alt="Campus life" tabindex="0" />
+                <img src="assets/gallery2.jpg" alt="Laboratory session" tabindex="0" />
+                <img src="assets/gallery3.jpg" alt="Sports day" tabindex="0" />
+                <img src="assets/gallery4.jpg" alt="Art exhibition" tabindex="0" />
+              </div>
+              <div style="margin-top:8px" class="small muted">Click images to enlarge. Option for video tours available.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events & News -->
+    <section id="events" aria-labelledby="events-heading">
+      <div class="container">
+        <h2 id="events-heading" style="font-family:Montserrat, sans-serif">Events & News</h2>
+        <div class="events-grid" style="margin-top:12px">
+          <div>
+            <div class="calendar" id="calendar" aria-label="Interactive calendar">
+              <!-- Simple calendar will be injected by JS -->
+            </div>
+            <div style="margin-top:12px" class="card">
+              <h4 style="margin-top:0">Latest News</h4>
+              <div class="news-list" id="news-list">
+                <article>
+                  <h5 style="margin:0;font-family:Montserrat, sans-serif">School wins regional science competition</h5>
+                  <p class="small muted">Our students secured first place in the regional science fair.</p>
+                </article>
+                <article>
+                  <h5 style="margin:0;font-family:Montserrat, sans-serif">New STEM lab inaugurated</h5>
+                  <p class="small muted">State-of-the-art equipment to support hands-on learning.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <aside>
+            <div class="card">
+              <h4 style="margin-top:0">Upcoming</h4>
+              <ul class="small muted">
+                <li>Science Fair — Sep 12</li>
+                <li>Parent-Teacher Meeting — Oct 2</li>
+                <li>Winter Concert — Dec 15</li>
+              </ul>
+            </div>
+            <div class="card" style="margin-top:12px">
+              <h4 style="margin-top:0">Subscribe</h4>
+              <p class="small muted">Get news and event updates by email.</p>
+              <input placeholder="Email address" style="width:100%;margin-bottom:8px" />
+              <button class="btn" style="width:100%">Subscribe</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery (expanded) -->
+    <section aria-labelledby="gallery-heading">
+      <div class="container">
+        <h2 id="gallery-heading" style="font-family:Montserrat, sans-serif">Gallery & Video Tours</h2>
+        <div class="card">
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <div style="flex:1;min-width:320px">
+              <div class="gallery-grid" aria-label="Photo gallery">
+                <img src="assets/campus1.jpg" alt="Campus view" tabindex="0" />
+                <img src="assets/classroom1.jpg" alt="Classroom" tabindex="0" />
+                <img src="assets/lab1.jpg" alt="Science lab" tabindex="0" />
+                <img src="assets/event1.jpg" alt="School event" tabindex="0" />
+              </div>
+            </div>
+            <div style="width:420px">
+              <h4 style="margin-top:0">Video Tour</h4>
+              <div style="position:relative;padding-top:56.25%;background:#000;border-radius:8px;overflow:hidden">
+                <!-- Replace with your video embed -->
+                <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Video tour" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <h2 id="contact-heading" style="font-family:Montserrat, sans-serif">Contact Us</h2>
+        <div class="contact-grid" style="margin-top:12px">
+          <div>
+            <div class="card">
+              <form id="contact-form" data-netlify="true" name="contact" netlify>
+                <input type="hidden" name="form-name" value="contact" />
+                <div class="form-row">
+                  <label for="name">Name</label>
+                  <input id="name" name="name" required />
+                </div>
+                <div class="form-row">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" required />
+                </div>
+                <div class="form-row">
+                  <label for="phone">Phone</label>
+                  <input id="phone" name="phone" type="tel" />
+                </div>
+                <div class="form-row">
+                  <label for="message">Message</label>
+                  <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn">Send Message</button>
+                <div id="form-status" class="small muted" style="margin-top:8px" aria-live="polite"></div>
+              </form>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <h4 style="margin-top:0">Visit Us</h4>
+              <p class="small muted">
+                <strong>Address:</strong> 123 School Road, Kanke, JH, India<br/>
+                <strong>Phone:</strong> 8789571490<br/>
+                <strong>Email:</strong> info@yourschool.edu<br/>
+                <strong>Office Hours:</strong> Mon–Fri 9:00–17:00
+              </p>
+              <div style="margin-top:12px">
+                <!-- Replace with your Google Maps embed -->
+                <iframe title="School location" src="https://www.google.com/maps/embed?pb=!1m18..." style="width:100%;height:200px;border:0;border-radius:8px" allowfullscreen loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="font-family:Montserrat, sans-serif;font-weight:700">ST. XAVIER PUBLIC SCHOOL NAMKUM</div>
+          <div class="small muted">Committed to excellence since [Year]</div>
+        </div>
+        <div>
+          <strong>Quick Links</strong>
+          <div class="small muted">
+            <a href="#admissions">Admissions</a> · <a href="#academics">Academics</a> · <a href="#events">Events</a>
+          </div>
+        </div>
+        <div>
+          <strong>Follow Us</strong>
+          <div class="social">
+            <a href="#" aria-label="Facebook">Facebook</a>
+            <a href="#" aria-label="Twitter">Twitter</a>
+            <a href="#" aria-label="Instagram">Instagram</a>
+          </div>
+        </div>
+        <div class="center small muted">© <span id="year"></span> ST. XAVIER PUBLIC SCHOOL NAMKUM. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightweight JS for interactivity -->
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Sample faculty data (replace with real data or fetch from API)
+    const facultyData = [
+      {name:'Ms. Asha Kumar', dept:'science', title:'Physics Teacher', photo:'assets/faculty1.jpg'},
+      {name:'Mr. Rajesh Singh', dept:'math', title:'Mathematics', photo:'assets/faculty2.jpg'},
+      {name:'Ms. Priya Verma', dept:'english', title:'English', photo:'assets/faculty3.jpg'},
+      {name:'Mr. Arjun Patel', dept:'arts', title:'Art & Design', photo:'assets/faculty4.jpg'},
+      {name:'Coach Manoj', dept:'sports', title:'Physical Education', photo:'assets/faculty5.jpg'},
+      {name:'Dr. Neha Rao', dept:'science', title:'Biology', photo:'assets/faculty6.jpg'}
+    ];
+
+    const facultyListEl = document.getElementById('faculty-list');
+    const facultyCountEl = document.getElementById('faculty-count');
+
+    function renderFaculty(filter='', query=''){
+      facultyListEl.innerHTML = '';
+      const q = query.trim().toLowerCase();
+      const filtered = facultyData.filter(f=>{
+        const matchesDept = filter === 'all' || !filter ? true : f.dept === filter;
+        const matchesQuery = !q || f.name.toLowerCase().includes(q) || f.title.toLowerCase().includes(q);
+        return matchesDept && matchesQuery;
+      });
+      facultyCountEl.textContent = filtered.length;
+      filtered.forEach(f=>{
+        const div = document.createElement('div');
+        div.className = 'faculty-card';
+        div.innerHTML = \`
+          <img src="\${f.photo}" alt="\${f.name}" />
+          <div>
+            <div style="font-weight:700">\${f.name}</div>
+            <div class="small muted">\${f.title} · \${f.dept.charAt(0).toUpperCase()+f.dept.slice(1)}</div>
+          </div>
+        \`;
+        facultyListEl.appendChild(div);
+      });
+    }
+
+    // Initial render
+    renderFaculty('all','');
+
+    // Filters
+    document.getElementById('faculty-dept').addEventListener('change', e=>{
+      renderFaculty(e.target.value, document.getElementById('faculty-search').value);
+    });
+    document.getElementById('faculty-search').addEventListener('input', e=>{
+      renderFaculty(document.getElementById('faculty-dept').value, e.target.value);
+    });
+
+    // Simple calendar (list of events)
+    const events = [
+      {date:'2026-09-12', title:'Annual Science Fair'},
+      {date:'2026-10-05', title:'Founders Day'},
+      {date:'2026-11-20', title:'Sports Meet'}
+    ];
+    function renderCalendar(){
+      const cal = document.getElementById('calendar');
+      cal.innerHTML = '<h4 style="margin-top:0">Calendar</h4>';
+      const ul = document.createElement('ul');
+      ul.className = 'small muted';
+      events.forEach(ev=>{
+        const li = document.createElement('li');
+        const d = new Date(ev.date);
+        li.textContent = d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}) + ' — ' + ev.title;
+        ul.appendChild(li);
+      });
+      cal.appendChild(ul);
+    }
+    renderCalendar();
+
+    // Gallery lightbox (very simple)
+    document.querySelectorAll('.gallery-grid img').forEach(img=>{
+      img.style.cursor='pointer';
+      img.addEventListener('click', ()=> openLightbox(img.src, img.alt));
+      img.addEventListener('keypress', (e)=>{ if(e.key==='Enter') openLightbox(img.src, img.alt); });
+    });
+    function openLightbox(src, alt){
+      const overlay = document.createElement('div');
+      overlay.style.position='fixed';overlay.style.inset=0;overlay.style.background='rgba(0,0,0,0.8)';overlay.style.display='flex';overlay.style.alignItems='center';overlay.style.justifyContent='center';overlay.style.zIndex=2000;
+      overlay.innerHTML = '<img src="'+src+'" alt="'+alt+'" style="max-width:90%;max-height:90%;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,0.6)">';
+      overlay.addEventListener('click', ()=> document.body.removeChild(overlay));
+      document.body.appendChild(overlay);
+    }
+
+    // Contact form (client-side only)
+    document.getElementById('contact-form').addEventListener('submit', function(e){
+      // Netlify will handle the submission; this prevents double handling
+      const status = document.getElementById('form-status');
+      status.textContent = 'Sending...';
+      setTimeout(()=>{ status.textContent = 'Thank you! Your message has been received. We will contact you soon.'; this.reset(); }, 800);
+    });
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'}); }
+      });
+    });
+  </script>
+</body>
+</html>
